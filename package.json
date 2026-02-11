@@ -1,8 +1,9 @@
 {
-  "name": "@cyanheads/git-mcp-server",
-  "version": "2.6.5",
-  "mcpName": "io.github.cyanheads/git-mcp-server",
-  "description": "A secure and scalable Git MCP server enabling AI agents to perform comprehensive Git version control operations via STDIO and Streamable HTTP.",
+  "name": "@kno2/git-mcp",
+  "version": "2.6.5-kno2.1",
+  "mcpName": "io.github.kno2/git-mcp",
+  "description": "Kno2 Secure Git MCP Server (internal fork with GHSA-3q26-f695-pp76 patch - NOT for upstream). A secure and scalable Git MCP server enabling AI agents to perform comprehensive Git version control operations via STDIO and Streamable HTTP.",
+  "private": true,
   "main": "dist/index.js",
   "files": [
     "dist"
@@ -22,12 +23,12 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cyanheads/git-mcp-server.git"
+    "url": "git+https://github.com/Kno2/git-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/cyanheads/git-mcp-server/issues"
+    "url": "https://github.com/Kno2/git-mcp/issues"
   },
-  "homepage": "https://github.com/cyanheads/git-mcp-server#readme",
+  "homepage": "https://github.com/Kno2/git-mcp#readme",
   "scripts": {
     "build": "bun build ./src/index.ts --outdir ./dist --target node --external pino --external pino-pretty",
     "build:worker": "bun build ./src/worker.ts --outdir ./dist --target bun --no-external",
@@ -143,6 +144,9 @@
     "fetch",
     "git",
     "git-tools",
+    "kno2",
+    "internal",
+    "security",
     "llm",
     "llm-tools",
     "log",
@@ -162,18 +166,8 @@
     "version-control",
     "worktree"
   ],
-  "author": "cyanheads <casey@caseyjhand.com> (https://github.com/cyanheads/git-mcp-server#readme)",
+  "author": "Kno2 DataOps <dmarshall@kno2.com> (https://github.com/Kno2/git-mcp)",
   "license": "Apache-2.0",
-  "funding": [
-    {
-      "type": "github",
-      "url": "https://github.com/sponsors/cyanheads"
-    },
-    {
-      "type": "buy_me_a_coffee",
-      "url": "https://www.buymeacoffee.com/cyanheads"
-    }
-  ],
   "dependencies": {
     "cross-spawn": "^7.0.6",
     "pino": "^10.1.0",
@@ -192,6 +186,7 @@
     ]
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
   }
 }
